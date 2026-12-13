@@ -4,6 +4,7 @@ import {
   calculateBookingTotal,
   canCancelBooking,
   formatCurrency,
+  formatEventDateTime,
   getCategoryMeta,
   getEventBookingState,
   hasActiveFilters,
@@ -155,10 +156,15 @@ describe('Frontend Event & Booking Helpers', () => {
     });
   });
 
-  describe('formatCurrency & getCategoryMeta', () => {
+  describe('formatCurrency, formatEventDateTime & getCategoryMeta', () => {
     it('formats USD currency cleanly', () => {
       expect(formatCurrency(0)).toBe('$0.00');
       expect(formatCurrency(149.5)).toBe('$149.50');
+    });
+
+    it('formats valid ISO dates and handles invalid dates safely', () => {
+      expect(formatEventDateTime('2026-12-20T18:00:00.000Z')).toContain('2026');
+      expect(formatEventDateTime('not-a-date')).toBe('Invalid date');
     });
 
     it('returns visual metadata for each event category', () => {

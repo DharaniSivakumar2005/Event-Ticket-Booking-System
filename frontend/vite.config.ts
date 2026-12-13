@@ -15,5 +15,9 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts'],
+    coverage: {
+      include: ['src/utils/**/*.ts'],
+      exclude: ['src/**/*.test.ts'],
+    },
   },
 });
