@@ -176,7 +176,7 @@ describe('Events API (/api/events)', () => {
     it('matches /search route before /:id and supports case-insensitive partial search with escaped regex characters', async () => {
       const res = await request(app)
         .get('/api/events/search')
-        .query({ name: 'c++ & (live)' })
+        .query({ name: 'c++ & rust (live)' })
         .set('Authorization', `Bearer ${userToken}`);
 
       expect(res.status).toBe(200);
