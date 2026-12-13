@@ -3,6 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import authRoutes from './routes/auth.routes';
 import eventRoutes from './routes/event.routes';
+import bookingRoutes from './routes/booking.routes';
 import { errorHandler } from './middleware/errorHandler';
 import { AppError } from './utils/AppError';
 import { env } from './config/env';
@@ -24,6 +25,7 @@ app.get('/api/health', (_req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/events', eventRoutes);
+app.use('/api/bookings', bookingRoutes);
 
 app.use((_req, _res, next) => {
   next(new AppError('Route not found', 404));

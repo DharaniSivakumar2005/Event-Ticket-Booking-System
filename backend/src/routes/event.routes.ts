@@ -13,6 +13,7 @@ import {
   searchEvents,
   updateEvent,
 } from '../services/event.service';
+import { bookEventTickets } from '../services/booking.service';
 
 const router = Router();
 
@@ -67,6 +68,13 @@ const addSeatsSchema = z.object({
     .number({ invalid_type_error: 'Seats must be a whole number' })
     .int('Seats must be a whole number')
     .min(1, 'Seats to add must be at least 1'),
+});
+
+const bookTicketsSchema = z.object({
+  tickets: z
+    .number({ invalid_type_error: 'Tickets must be a whole number' })
+    .int('Tickets must be a whole number')
+    .min(1, 'Must book at least 1 ticket'),
 });
 
 // All event endpoints require a valid JWT
@@ -136,6 +144,19 @@ router.post(
   asyncHandler(async (req, res) => {
     const updated = await addEventSeats(String(req.params.id), req.body.seats);
     res.status(200).json(updated);
+  })
+);
+
+router.post(
+  '/:id/book',
+  validate({ params: objectIdParamsSchema, body: bookTicketsSchema }),
+  asyncHandler(async (req, res) => {
+    const booking = await bookEventTickets(
+      req.user!.userId,
+      String(req.params.id),
+      req.body.tickets
+    );
+    res.status(201).json(booking);
   })
 );
 
